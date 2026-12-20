@@ -1,5 +1,5 @@
 /* EBX FAHM PWA service worker — static shell offline; never cache API/auth. */
-const VERSION = 'fahm-pwa-v1';
+const VERSION = 'fahm-pwa-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -21,11 +21,13 @@ self.addEventListener('fetch', (e) => {
     }).catch(() => caches.match('./index.html')));
     return;
   }
-  e.respondWith(caches.match(req).then((hit) => hit || fetch(req).then((res) => {
-    if (res.ok && /\.(?:js|css|png|svg|webmanifest)$/.test(url.pathname)) {
-      const copy = res.clone();
-      caches.open(VERSION).then((c) => c.put(req, copy));
-    }
-    return res;
-  })));
+  // Stale-while-revalidate: instant from cache, refresh in background.
+  e.respondWith(caches.open(VERSION).then(async (cache) => {
+    const hit = await cache.match(req);
+    const network = fetch(req).then((res) => {
+      if (res.ok && /\.(?:js|css|png|svg|webmanifest)$/.test(url.pathname)) cache.put(req, res.clone());
+      return res;
+    }).catch(() => hit);
+    return hit || network;
+  }));
 });
