@@ -1,0 +1,19 @@
+{
+  "name": "EBX FAHM — المنصة التعليمية",
+  "short_name": "FAHM",
+  "description": "منصة فَهْم لإدارة المعاهد والجامعات: حضور QR، نتائج، مصروفات، جداول وتقارير.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e2446",
+  "theme_color": "#102749",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
